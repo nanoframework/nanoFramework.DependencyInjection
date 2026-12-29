@@ -19,8 +19,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
         {
             var serviceDescriptor = ServiceDescriptor.Describe(typeof(IFakeObject), typeof(FakeObject), ServiceLifetime.Singleton);
 
-            Assert.IsInstanceOfType(serviceDescriptor.ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceDescriptor.ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceDescriptor.ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceDescriptor.ImplementationType);
             Assert.IsTrue(serviceDescriptor.Lifetime == ServiceLifetime.Singleton);
         }
 
@@ -30,8 +30,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var expectedMessage = "ServiceType: nanoFramework.DependencyInjection.UnitTests.Fakes.IFakeObject Lifetime: 0 ImplementationType: nanoFramework.DependencyInjection.UnitTests.Fakes.FakeObject.";
             var serviceDescriptor = new ServiceDescriptor(typeof(IFakeObject), typeof(FakeObject), ServiceLifetime.Singleton);
 
-            Assert.IsInstanceOfType(serviceDescriptor.ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceDescriptor.ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceDescriptor.ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceDescriptor.ImplementationType);
             Assert.IsTrue(serviceDescriptor.Lifetime == ServiceLifetime.Singleton);
             Assert.Contains(serviceDescriptor.ToString(), expectedMessage);
         }
@@ -45,8 +45,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.Add(serviceDescriptor);
             Assert.AreEqual(1, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Singleton);
         }
 
@@ -59,8 +59,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.Add(serviceDescriptor);
             Assert.AreEqual(1, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Singleton);
 
             serviceDescriptor = new ServiceDescriptor(typeof(IFakeObject), typeof(FakeObject), ServiceLifetime.Transient);
@@ -68,8 +68,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.Replace(serviceDescriptor);
             Assert.AreEqual(1, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Transient);
         }
 
@@ -160,8 +160,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.RemoveAll(typeof(IFakeObject));
             Assert.AreEqual(1, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeService));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeService));
+            Assert.AreEqual(typeof(IFakeService), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeService), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Singleton);
         }
 
@@ -178,11 +178,11 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.RemoveAt(1);
             Assert.AreEqual(2, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeObject));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeObject));
+            Assert.AreEqual(typeof(IFakeObject), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeObject), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Transient);
-            Assert.IsInstanceOfType(serviceCollection[1].ServiceType, typeof(IFakeService));
-            Assert.IsInstanceOfType(serviceCollection[1].ImplementationType, typeof(FakeService));
+            Assert.AreEqual(typeof(IFakeService), serviceCollection[1].ServiceType);
+            Assert.AreEqual(typeof(FakeService), serviceCollection[1].ImplementationType);
             Assert.IsTrue(serviceCollection[1].Lifetime == ServiceLifetime.Singleton);
         }
 
@@ -199,8 +199,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             serviceCollection.Insert(0, serviceDescriptor3);
             Assert.AreEqual(3, serviceCollection.Count);
 
-            Assert.IsInstanceOfType(serviceCollection[0].ServiceType, typeof(IFakeService));
-            Assert.IsInstanceOfType(serviceCollection[0].ImplementationType, typeof(FakeService));
+            Assert.AreEqual(typeof(IFakeService), serviceCollection[0].ServiceType);
+            Assert.AreEqual(typeof(FakeService), serviceCollection[0].ImplementationType);
             Assert.IsTrue(serviceCollection[0].Lifetime == ServiceLifetime.Singleton);
         }
 

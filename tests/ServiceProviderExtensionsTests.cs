@@ -50,10 +50,10 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var types = new Type[] { typeof(IFoo), typeof(IBar) };
             object[] services = ((ServiceProvider)serviceProvider).GetService(types);
 
-            Assert.IsInstanceOfType(services[0].GetType(), typeof(Foo1));
-            Assert.IsInstanceOfType(services[1].GetType(), typeof(Foo2));
-            Assert.IsInstanceOfType(services[2].GetType(), typeof(Bar1));
-            Assert.IsInstanceOfType(services[3].GetType(), typeof(Bar2));
+            Assert.AreEqual(typeof(Foo1), services[0].GetType());
+            Assert.AreEqual(typeof(Foo2), services[1].GetType());
+            Assert.AreEqual(typeof(Bar1), services[2].GetType());
+            Assert.AreEqual(typeof(Bar2), services[3].GetType());
             Assert.AreEqual(4, services.Length);
         }
 
@@ -63,8 +63,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var serviceProvider = CreateTestServiceProvider(2);
             object[] services = serviceProvider.GetServices(typeof(IFoo));
 
-            Assert.IsInstanceOfType(services[0].GetType(), typeof(Foo1));
-            Assert.IsInstanceOfType(services[1].GetType(), typeof(Foo2));
+            Assert.AreEqual(typeof(Foo1), services[0].GetType());
+            Assert.AreEqual(typeof(Foo2), services[1].GetType());
             Assert.AreEqual(2, services.Length);
         }
 
@@ -74,7 +74,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var serviceProvider = CreateTestServiceProvider(1);
             object[] services = serviceProvider.GetServices(typeof(IFoo));
 
-            Assert.IsInstanceOfType(services[0].GetType(), typeof(Foo1));
+            Assert.AreEqual(typeof(Foo1), services[0].GetType());
             Assert.AreEqual(1, services.Length);
         }
 
@@ -84,8 +84,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var serviceProvider = CreateTestServiceProvider(4);
             object[] services = serviceProvider.GetServices(typeof(IBar));
 
-            Assert.IsInstanceOfType(services[0].GetType(), typeof(Bar1));
-            Assert.IsInstanceOfType(services[1].GetType(), typeof(Bar2));
+            Assert.AreEqual(typeof(Bar1), services[0].GetType());
+            Assert.AreEqual(typeof(Bar2), services[1].GetType());
             Assert.AreEqual(2, services.Length);
         }
 
