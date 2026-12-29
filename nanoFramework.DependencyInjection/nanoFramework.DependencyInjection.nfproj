@@ -64,7 +64,7 @@
     <Compile Include="Microsoft\Extensions\DependencyInjection\ServiceProvider.cs" />
     <Compile Include="Microsoft\Extensions\DependencyInjection\ServiceProviderOptions.cs" />
     <Compile Include="Microsoft\Extensions\DependencyInjection\ServiceProviderServiceExtensions.cs" />
-    <Compile Include="System\Activator.cs" />
+    <Compile Include="Microsoft\Extensions\DependencyInjection\TypeActivator.cs" />
     <Compile Include="System\AggregateException.cs" />
     <Compile Include="System\IServiceProvider.cs" />
     <Compile Include="Microsoft\Extensions\DependencyInjection\IServiceProviderIsService.cs" />

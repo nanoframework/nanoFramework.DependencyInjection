@@ -108,6 +108,8 @@ using (var scope = serviceProvider.CreateScope())
 
 ## Activator Utilities
 
+The library's former `System.Activator` helper is now `Microsoft.Extensions.DependencyInjection.TypeActivator` to avoid a conflict with CoreLibrary. Callers using its non-generic `CreateInstance` overloads should update their references.
+
 An instance of an object can be created by calling its constructor with any dependencies resolved through the service provider. Automatically instantiate a type with constructor arguments provided from an IServiceProvider without having to register the type with the DI Container.
 
 ```csharp

@@ -5,6 +5,7 @@
 
 using System;
 
+using Activator = Microsoft.Extensions.DependencyInjection.TypeActivator;
 using nanoFramework.TestFramework;
 
 namespace nanoFramework.DependencyInjection.UnitTests
