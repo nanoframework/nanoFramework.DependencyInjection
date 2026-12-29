@@ -76,7 +76,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
         [TestMethod]
         public void TypeActivatorRethrowsOriginalExceptionFromConstructor()
         {
-            Assert.ThrowsException(typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () =>
                 {
                     try
@@ -97,7 +97,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
                 }
             );
 
-            Assert.ThrowsException(typeof(Exception),
+            Assert.ThrowsExactly<Exception>(
                 () =>
                 {
                     try
@@ -126,11 +126,11 @@ namespace nanoFramework.DependencyInjection.UnitTests
               .AddTransient(typeof(IFakeService), typeof(FakeService))
               .BuildServiceProvider();
 
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => ActivatorUtilities.CreateInstance(serviceProvider, typeof(AnotherClassAcceptingData), "1", "2", "3")
             );
 
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => ActivatorUtilities.CreateInstance(serviceProvider, typeof(AnotherClassAcceptingData), 1, 2)
             );
         }
@@ -216,7 +216,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
                 .AddSingleton(typeof(CreationCountFakeService))
                 .BuildServiceProvider();
 
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                    () => ActivatorUtilities.CreateInstance(serviceProvider, typeof(CreationCountFakeService))
                );
         }

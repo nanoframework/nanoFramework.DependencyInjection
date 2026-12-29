@@ -129,7 +129,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
         {
             var serviceCollection = new ServiceCollection();
 
-            Assert.ThrowsException(typeof(ArgumentException),
+            Assert.ThrowsExactly<ArgumentException>(
                     () => serviceCollection.AddSingleton(typeof(IFakeObject), typeof(IFakeObject))
                 );
         }

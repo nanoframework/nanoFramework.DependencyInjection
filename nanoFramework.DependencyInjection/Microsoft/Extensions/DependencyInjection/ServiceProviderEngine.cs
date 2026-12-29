@@ -193,7 +193,7 @@ namespace Microsoft.Extensions.DependencyInjection
 
             if (constructorParameters.Length == 0)
             {
-                instance = Activator.CreateInstance(implementationType);
+                instance = TypeActivator.CreateInstance(implementationType);
             }
             else
             {
@@ -226,7 +226,7 @@ namespace Microsoft.Extensions.DependencyInjection
                     }
                 }
 
-                instance = Activator.CreateInstance(implementationType, types, parameters);
+                instance = TypeActivator.CreateInstance(implementationType, types, parameters);
             }
 
             return instance;

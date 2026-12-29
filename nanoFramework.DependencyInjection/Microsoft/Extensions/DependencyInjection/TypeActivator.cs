@@ -3,12 +3,14 @@
 // See LICENSE file in the project root for full license information.
 //
 
-namespace System
+using System;
+
+namespace Microsoft.Extensions.DependencyInjection
 {
     /// <summary>
     /// Contains methods to create types of objects locally. This class cannot be inherited.
     /// </summary>
-    public static class Activator
+    public static class TypeActivator
     {
         /// <summary>
         /// Creates an instance of the type whose name is specified, using the named assembly.
