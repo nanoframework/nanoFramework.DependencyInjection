@@ -45,14 +45,14 @@ namespace nanoFramework.DependencyInjection.UnitTests
         public void Add_throws_when_collection_is_null()
         {
             var test = new object[]{};
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Add(null!, CreateSingletonServiceDescriptor()));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Add(null!, new ServiceDescriptor[]{}));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Add(null!, CreateSingletonServiceDescriptor()));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Add(null!, new ServiceDescriptor[]{}));
         }
 
         [TestMethod]
         public void Add_throws_when_descriptor_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), ((ServiceDescriptor)null)!));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), ((ServiceDescriptor)null)!));
         }
 
         [TestMethod]
@@ -65,13 +65,13 @@ namespace nanoFramework.DependencyInjection.UnitTests
                 new object()
             };
 
-            Assert.ThrowsException(typeof(ArgumentException), () => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), descriptors));
+            Assert.ThrowsExactly<ArgumentException>(() => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), descriptors));
         }
 
         [TestMethod]
         public void Add_throws_when_descriptors_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), ((ServiceDescriptor[])null)!));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Add(new ServiceCollection(), ((ServiceDescriptor[])null)!));
         }
 
         [TestMethod]
@@ -107,13 +107,13 @@ namespace nanoFramework.DependencyInjection.UnitTests
         [TestMethod]
         public void RemoveAll_throws_when_collection_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.RemoveAll(null!, typeof(IService1)));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.RemoveAll(null!, typeof(IService1)));
         }
 
         [TestMethod]
         public void RemoveAll_throws_when_serviceType_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.RemoveAll(new ServiceCollection(), null!));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.RemoveAll(new ServiceCollection(), null!));
         }
 
         [TestMethod]
@@ -144,13 +144,13 @@ namespace nanoFramework.DependencyInjection.UnitTests
         [TestMethod]
         public void Replace_throws_when_collection_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Replace(null!, CreateSingletonServiceDescriptor()));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Replace(null!, CreateSingletonServiceDescriptor()));
         }
 
         [TestMethod]
         public void Replace_throws_when_descriptor_is_null()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => ServiceCollectionDescriptorExtensions.Replace(new ServiceCollection(), null!));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ServiceCollectionDescriptorExtensions.Replace(new ServiceCollection(), null!));
         }
     }
 }
