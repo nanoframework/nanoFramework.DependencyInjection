@@ -209,7 +209,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
 
             object[] service = serviceProvider.GetService(new Type[] { typeof(INonexistentService) });
 
-            CollectionAssert.Empty(service);
+            Assert.IsEmpty(service);
         }
 
         [TestMethod]
@@ -220,7 +220,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
                 .AddSingleton(typeof(ClassWithAmbiguousCtors))
                 .BuildServiceProvider();
 
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => serviceProvider.GetService(typeof(ClassWithAmbiguousCtors))
             );
         }
@@ -261,7 +261,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
 
             serviceProvider.Dispose();
 
-            Assert.ThrowsException(typeof(ObjectDisposedException),
+            Assert.ThrowsExactly<ObjectDisposedException>(
                 () => serviceProvider.GetService(typeof(IServiceProvider)));
         }
 
@@ -368,7 +368,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
                 .BuildServiceProvider(new ServiceProviderOptions{ValidateScopes = true});
 
 
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => serviceProvider.GetService(typeof(IFakeService)));
         }
 

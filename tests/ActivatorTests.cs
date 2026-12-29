@@ -5,6 +5,7 @@
 
 using System;
 
+using Activator = Microsoft.Extensions.DependencyInjection.TypeActivator;
 using nanoFramework.TestFramework;
 
 namespace nanoFramework.DependencyInjection.UnitTests
@@ -66,7 +67,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
         [TestMethod]
         public void CreateInstanceNullTypeThrowsArgumentNullException()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => Activator.CreateInstance(null, new object[0]));
+            Assert.ThrowsExactly<ArgumentNullException>(() => Activator.CreateInstance(null, new object[0]));
         }
 
         public class Choice

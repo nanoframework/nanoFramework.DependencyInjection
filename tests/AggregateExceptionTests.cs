@@ -31,8 +31,8 @@ namespace nanoFramework.DependencyInjection.UnitTests
         [TestMethod]
         public static void ConstructorInvalidArguments()
         {
-            Assert.ThrowsException(typeof(ArgumentNullException), () => new AggregateException("message", (Exception)null));
-            Assert.ThrowsException(typeof(ArgumentNullException), () => new AggregateException("message", new ArrayList() { null }));
+            Assert.ThrowsExactly<ArgumentNullException>(() => new AggregateException("message", (Exception)null));
+            Assert.ThrowsExactly<ArgumentNullException>(() => new AggregateException("message", new ArrayList() { null }));
         }
 
         [TestMethod]

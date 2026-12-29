@@ -37,7 +37,7 @@ namespace nanoFramework.DependencyInjection.UnitTests
             var serviceProvider = CreateTestServiceProvider(0);
 
             var expectedMessage = $"No service for type 'nanoFramework.DependencyInjection.UnitTests.ServiceProviderExtensionsTest+IFoo' has been registered.";
-            Assert.ThrowsException(typeof(InvalidOperationException),
+            Assert.ThrowsExactly<InvalidOperationException>(
                 () => serviceProvider.GetRequiredService(typeof(IFoo))
             );
         }
